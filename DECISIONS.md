@@ -788,6 +788,43 @@ By D6 any other spelling is refused, with the fixed one as the fix. Where a type
 Crazy example, lol. 
 So, yes"
 
+## D31. Counting is a three-part `for {…}`; going through a collection is `for_each`
+
+2026-12-05.
+
+**Chosen.**
+- **A counting loop has three parts, in `{}`:** a name made once at the start, a condition checked before each pass,
+  and a change made after each pass, as Go's `for i := 0; i < 3; i++`:
+
+```
+for {mut i Int = 0, i < 3, i = _ + 1}
+    std::print("#{i} ");
+end
+```
+
+  `{}` holds the three as a list (D3); they run at their set times, since `{}` never meant "never runs". The change is
+  `i = _ + 1` (D8), so `i++` doesn't exist.
+- **There's no simpler counting form,** as Go's `for i := range 3`, so counting has one way (D6).
+- **Going through a collection is `for_each`,** since a map has no positions to count through. Its form is decided
+  next.
+
+**Weighed.**
+- A simple counting form too, with the three-part form allowed only where it can't be used, as the design session
+  recommended. Two forms where one does.
+
+**Why this won.** Counting has one form, and walking a collection has its own, for what counting can't reach.
+
+**Tankun's words.** "Wtf is `for i := 0; i < 3; i++ {
+	fmt.Print(i, " ")
+}`", "So, in Flint (`{}` never meant never ran, right?)
+
+```
+for {mut i Int = 0, i < 3, i = _ + 1}
+    std::print("#{i} ")
+end
+```", "Or should there just be no simple form?", then, asked "Go with that, and design the "each item" form next?",
+the owner chose: "Going in could be something like `for_each`"
+
 ## Open
 
 - **The manifest** (D20).
