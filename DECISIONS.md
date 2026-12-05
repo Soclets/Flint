@@ -327,7 +327,35 @@ Go's `_` as a name that throws a value away goes, so `_` keeps D8's one meaning,
 
 **Tankun's words.** On `unused`, asked "Go with that?", the owner chose: "Y, now mutability?"
 
+## D15. A name changes only if it's made `mut`, and a `mut` name must change
+
+2026-12-05.
+
+**Chosen.** As Wax has it (Wax D2, D135, D162):
+- **A name can't change unless it's made with `mut`:**
+
+```
+mut count Int = 0;
+count = _ + 1;
+limit Int = 10;
+```
+
+  `limit = 11;` is refused.
+- **A `mut` name that's never changed is refused,** with removing `mut` as the fix.
+- **A name made without `mut` can't change anywhere inside either:** its fields and items stay as they are, so
+  `limits.max = 5;` is refused when `limits` isn't `mut`.
+- **Go's `var` goes,** since `mut` and its absence cover both. What becomes of Go's `const`, a value fixed when the
+  program is built, is still open.
+
+**Weighed.**
+- Go's way, every `var` changeable and only a `const` fixed. A name a reader thinks fixed can change anywhere.
+
+**Why this won.** What can change says so where it's made, and what's fixed is fixed all the way in.
+
+**Tankun's words.** On mutability, asked "Go with Wax's way?", the owner chose: "Y"
+
 ## Open
 
+- **Go's `const`** (D15).
 From Tankun's first sketch, not decided yet:
 - **The required formatting.**
