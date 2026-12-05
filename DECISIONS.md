@@ -492,6 +492,30 @@ end
 **Tankun's words.** "What about `import` ln spce", then, asked "Go with that, along with Wax's spacing rules?", the
 owner chose: "Y, also funnily? Should std just take Go's, and change some things?"
 
+## D20. Go and Flint packages build together, each marked in the manifest
+
+2026-12-05.
+
+**Chosen.** Flint's compiler builds packages of two dialects, Go and Flint, and a project's manifest says which each
+package is. A package, a folder as in Go, is one dialect throughout, never mixed. Go's standard library stays as it
+is, in the Go dialect, and so does every Go library, all usable from Flint.
+
+Where values cross from Go into Flint, they're copied, so nothing on Flint's side is ever shared (D1), as a Wax host's
+values cross its doors as copies (Wax D15). What Go's `nil`, errors and interface values become when they arrive is
+decided with Flint's own versions of them.
+
+**Weighed.**
+- Taking Go's standard library and changing it into Flint, which the design session recommended. Years of work, and
+  every other Go library would still be out of reach.
+- A dialect marked per file. A package mixing two sets of rules.
+
+**Why this won.** Flint can use everything Go has from the start, as Kotlin does Java's and TypeScript JavaScript's,
+and the rules for crossing between them are in one place, the boundary.
+
+**Tankun's words.** "Or we let the manifest mark which file is which dialect, Go or Flint", then, asked "Go with
+dialects per package, marked in the manifest?", the owner chose: "Y"
+
 ## Open
 
-From Tankun's first sketch, not decided yet:
+- **Errors, `nil`, interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
+- **The manifest** (D20).
