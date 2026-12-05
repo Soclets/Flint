@@ -307,8 +307,27 @@ kind.
 **Tankun's words.** "Bro, the comment rule", "Is a meth really more specific?", "`goblin.#hit(5)`
 exception?", "text filling is definitely not rare", then, asked "Go with `goblin.#hit(5)`?", the owner chose: "Y"
 
+## D14. An unused name is refused, and `unused` marks one on purpose
+
+2026-12-05.
+
+**Chosen.** As in Go and Wax (Wax D2, D3), a name that's made and never read is refused, and so is an `import` never
+used. `unused` marks a name that's never read on purpose, and reading it later is refused:
+
+```
+unused saved Int = save();
+```
+
+Go's `_` as a name that throws a value away goes, so `_` keeps D8's one meaning, the current value of what's changed.
+
+**Weighed.**
+- Go's throw-away `_`. `_` would mean two things (D8).
+
+**Why this won.** A value thrown away is thrown away on purpose and says so, and `_` means one thing.
+
+**Tankun's words.** On `unused`, asked "Go with that?", the owner chose: "Y, now mutability?"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **`unused`, from Wax.**
 - **The required formatting.**
