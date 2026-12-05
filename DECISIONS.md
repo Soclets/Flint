@@ -164,10 +164,41 @@ changes, `_` must be used: `xs = xs + 6;` is refused, with `xs = _ + 6;` as the 
 
 **Tankun's words.** As in D6.
 
+## D9. Labels are declared on a `labels {…};` line, as Wax's are
+
+2026-12-05.
+
+**Chosen.** A procedure declares its labels as Wax does (Wax D41, D42), on a `labels` line right under its first line,
+each pair written `parameter as label`, in `{}` since it's a list of pairs (D3), even of one:
+
+```
+proc heal(target Enemy, amount Int, times Int) void
+    labels {amount as by, times as times};
+    target.hp = _ + amount * times;
+end
+
+heal(goblin, by: 10, times: 2);
+```
+
+A labelled argument is always written with its label (D6). Whether Flint takes Wax's `defaults` line too is still open.
+
+**Weighed.**
+- The label in the parameter list, before the parameter's name, as Swift writes `by amount Int`, which the design
+  session recommended. Everything about a call stays on one line, but a long list of labels crowds it, and the design
+  session's reason against `{}`, that a `labels` line would stretch what D3 has `{}` hold, doesn't stand: it's a list
+  of pairs, and a list may hold one.
+
+**Why this won.** The first line stays short, several labels read clearly on a line of their own, and Flint and Wax
+declare labels alike.
+
+**Tankun's words.** His reply pasting the design session's first example, saying `{}` wouldn't be stretched since a
+list can hold several or one, has code, then, asked "Since you're defending it: go with Wax's way, a `labels {…};`
+line under the first line?", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **Labels exist.**
+- **Wax's `defaults` line** (D9).
 - **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
 - **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
 - **`unused`, from Wax.**
