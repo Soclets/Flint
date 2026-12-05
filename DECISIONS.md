@@ -111,10 +111,62 @@ it.
 
 **Tankun's words.** On grouping maths, asked "Go with `#(a + b)` for grouping?", the owner chose: "Y"
 
+## D6. Flint allows one way: wherever two would say the same thing, the other is refused
+
+2026-12-05.
+
+**Chosen.** Flint is its own linter, as its name, "free lint", says: wherever two ways of writing would mean the same
+thing, it allows exactly one, and refuses the other with the allowed one as the fix. Each later decision says which
+way is the one.
+
+**Why this won.** Every Flint program reads in one style, with no linter to install or configure.
+
+**Tankun's words.** "There's no type inference in Flint. Since it forces **one** style (like its name says Free lint,
+Flint).
+As for `_` shortening, it forces it when possible.
+
+```
+xs = _ + 6
+```
+
+yk?", then, asked "Log those three?", the owner chose: "Y"
+
+## D7. A name is made with its type written: there's no type inference
+
+2026-12-05.
+
+**Chosen.** A name, then its type, everywhere a name is made: a parameter, as `a Int`, and a new name, as
+`count Int = 3;`. The type is always written; it's never worked out from the value, and nothing stands in for it.
+`name = value;` only changes a name.
+
+```
+xs List[Int] = {10, 20, 30};
+count Int = 3;
+count = 4;
+```
+
+**Weighed.**
+- `count _ = 3;`, the type assumed from the value, as Wax writes `count: _ = 3` (Wax D209). A second way to make a
+  name, against D6.
+
+**Why this won.** Making a name always looks the same, and its type is always on the page.
+
+**Tankun's words.** As in D6.
+
+## D8. `_` is forced wherever a change reads what it changes
+
+2026-12-05.
+
+**Chosen.** `_` is the current value of what's being changed, as in Wax (Wax D147). Where a change reads the name it
+changes, `_` must be used: `xs = xs + 6;` is refused, with `xs = _ + 6;` as the fix, by D6.
+
+**Why this won.** One way to write a change that reads its own value.
+
+**Tankun's words.** As in D6.
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **A name, then its type,** as `a Int`.
 - **Labels exist.**
 - **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
 - **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
