@@ -494,6 +494,8 @@ end
 **Tankun's words.** "What about `import` ln spce", then, asked "Go with that, along with Wax's spacing rules?", the
 owner chose: "Y, also funnily? Should std just take Go's, and change some things?"
 
+(Added by D25: a bracket that belongs to a name comes right after it, with no space.)
+
 ## D20. Go and Flint packages build together, each marked in the manifest
 
 2026-12-05.
@@ -613,8 +615,30 @@ as Go itself treats it.
 **Tankun's words.** "`Maybe.none`?", then, asked "Go with no `nil`, and `Maybe` with `Maybe.none` and
 `Maybe.some`?", the owner chose: "Y"
 
+## D25. A record's or a case's values are written `Type{name: value}`, a list of pairs
+
+2026-12-05.
+
+**Chosen.** A value of a record, or of a `one_of`'s case, is written with its type and then its values as
+`name: value` pairs in `{}`, as Go writes a struct:
+
+```
+goblin Enemy = Enemy{name: "Gob", hp: 30};
+found Maybe[Enemy] = Maybe.some{value: goblin};
+```
+
+- **It's a list of pairs, which is list-like (D3),** the same shape as `defaults {times: 1};` (D11) and
+  `labels {amount as by};` (D9).
+- **A bracket that belongs to a name comes right after it, with no space,** as `heal(goblin)`, `List[Int]` and
+  `Enemy{…}`; a list after `=` has its space, as `xs List[Int] = {1, 2};`. D19 gains this line.
+
+**Why this won.** `{}` holds the contents of every value written out, a list's items, a record's fields and a case's
+values, and it's how Go already writes them.
+
+**Tankun's words.** "What?", "No space?", "Is it a lisr-like holding?", then, asked "Go with
+`Enemy{name: "Gob", hp: 30}`?", the owner chose: "Y"
+
 ## Open
 
-- **How a `one_of` case's values are written,** as `Maybe.some` holding its value (D24).
 - **Interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
 - **The manifest** (D20).
