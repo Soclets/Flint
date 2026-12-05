@@ -676,7 +676,34 @@ Whether a requirement can be a value's type, as Go's interface values are, is st
 **Tankun's words.** "Wait, I swear, there was something about multi team flexibility?", "Show me `requi`", then,
 asked "Go with that?", the owner chose: "Y with `requi`"
 
+(Settled by D27: a requirement can be a value's type.)
+
+## D27. A requirement can be a value's type
+
+2026-12-05.
+
+**Chosen.** A requirement (D26) can be a value's type, as Go's interfaces are: the value is anything that meets it.
+
+```
+proc read_all(source Reader) Text
+    return source.#read();
+end
+```
+
+- **There's no empty one:** a value of a requirement's type always holds a real value (D24).
+- **What's inside is found out only with `match`,** where a wrong guess falls to the next case, never with a cast
+  that crashes when it's wrong, as Go's `x.(File)` does.
+
+**Weighed.**
+- Requirements only limiting generics, as Wax and Just have them (Just D6). Flint couldn't hold the `io.Reader`s,
+  `io.Writer`s and errors Go's side passes around (D20).
+
+**Why this won.** Go's library works from Flint as it's written, and the two ways Go's interface values crash are gone.
+
+**Tankun's words.** On requirements as values' types, asked "Go with requirements as value types?", the owner chose:
+"Y"
+
 ## Open
 
-- **Requirements as values' types, and how public names are marked,** with what Go's become at the boundary (D20).
+- **How public names are marked,** with what Go's become at the boundary (D20).
 - **The manifest** (D20).
