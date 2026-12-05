@@ -583,7 +583,38 @@ shared it lives in one handler.
 them to use handlers when can?", then, asked "Go with that, along with failures and the widened `_`?", the owner
 chose: "Y"
 
+## D24. No `nil`: "might not be there" is a `Maybe`
+
+2026-12-05.
+
+**Chosen.** Flint has no `nil`, as Wax has none (Wax D38): a name of a type always holds a real value of that type.
+Where a value might not be there, its type is `Maybe[T]`, a `one_of` with two cases, `Maybe.none` and `Maybe.some`,
+holding the value. It's read with `??` or `match`, so it's never used without saying what happens when it's empty:
+
+```
+proc find(name Text) Maybe[Enemy]
+    return Maybe.none;
+end
+
+boss Enemy = find("Gob") ?? default_boss;
+```
+
+`Maybe.none` is the none kind of `Maybe`, as `.` goes to a kind (D13). How a case's values are written, as
+`Maybe.some` holding its value, is still open.
+
+At the boundary (D20), a Go pointer that can be `nil` arrives as a `Maybe`, and a Go `nil` slice or map arrives empty,
+as Go itself treats it.
+
+**Weighed.**
+- Go's `nil`. Using one crashes the program while it runs, with nothing on the page to warn of it.
+
+**Why this won.** A missing value can't crash a program, because it can't be used without saying what happens.
+
+**Tankun's words.** "`Maybe.none`?", then, asked "Go with no `nil`, and `Maybe` with `Maybe.none` and
+`Maybe.some`?", the owner chose: "Y"
+
 ## Open
 
-- **`nil`, interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
+- **How a `one_of` case's values are written,** as `Maybe.some` holding its value (D24).
+- **Interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
 - **The manifest** (D20).
