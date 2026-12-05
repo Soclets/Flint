@@ -250,10 +250,31 @@ heal(goblin, by: 10);
 
 **Tankun's words.** On defaults, asked "Go with that?", the owner chose: "Y"
 
+## D12. `import name;` brings in a module, and `module::name` reaches into it
+
+2026-12-05.
+
+**Chosen.** A module is a named collection of code, as Go's packages are. `import std;` says a file uses `std`, and
+`std::print(…)` reaches the `print` inside it. Modules are reached with `::`, never `.`:
+
+```
+import std;
+
+std::print("Hello, World!#{newln}");
+```
+
+**Weighed.**
+- `.`, as Go writes `fmt.Println`. It would look like calling a method on a value named `std`.
+
+**Why this won.** `::` already means "inside this named thing", as Wax reaches into a group (Wax D110), and two
+modules' `print`s never clash, since a call always says whose it is.
+
+**Tankun's words.** "What is a module", then, asked "So: `import name;` brings in a module, and `module::name` reaches
+into it, with `.` never used for modules.", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
 - **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
 - **`unused`, from Wax.**
 - **The required formatting.**
