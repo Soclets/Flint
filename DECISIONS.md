@@ -86,10 +86,34 @@ end
 
 **Tankun's words.** On ending statements with `;`, asked "Go with that?", the owner chose: "Y"
 
+## D5. `()` belongs to procedures, and grouping maths is the exception `#( )`
+
+2026-12-05.
+
+**Chosen.** `()` is a procedure's, methods included: its parameters where it's declared, and its arguments where it's
+called. Grouping maths is another job, so, as D3 marks a bracket doing another job, it's written `#( )`:
+
+```
+proc double(a Int) Int
+    return a * 2;
+end
+
+total _ = #(a + b) * 2;
+```
+
+**Weighed.**
+- Grouping maths with plain `( )` as an unmarked exception, as nearly every language does. `()` would then have two
+  jobs with nothing to tell them apart but what's before it.
+- Something else for grouping, with no `#`. A new bracket for a job D3's rule already covers.
+
+**Why this won.** `()` always means a procedure, and the one other job it does is marked where it's done, as D3 has
+it.
+
+**Tankun's words.** On grouping maths, asked "Go with `#(a + b)` for grouping?", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **`()` belongs to procedures only,** methods included.
 - **A name, then its type,** as `a Int`.
 - **Labels exist.**
 - **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
