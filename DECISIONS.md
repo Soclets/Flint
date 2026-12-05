@@ -65,10 +65,30 @@ std::print("Hello, World!#{newln}");
 rule exception; then "No, `{}` means list-like stuff, just like I said", then, asked "Is that right?", the owner
 chose: "yea"
 
+## D4. Every statement ends with `;`, and a block's opening line and its `end` don't
+
+2026-12-05.
+
+**Chosen.** A statement ends with `;`, so it can run over as many lines as it needs with no brackets or marks to carry
+it on. A block's opening line, as `proc double(a Int) Int`, and its `end` aren't statements, so they take none.
+
+```
+proc double(a Int) Int
+    return a * 2;
+end
+```
+
+**Weighed.**
+- Line ends, as Go inserts its semicolons there and Wax ends a statement at its line's end. A long statement then needs
+  brackets to carry it onto the next line (Wax D8).
+
+**Why this won.** Where a statement ends is written, not worked out from the line, and long ones wrap freely.
+
+**Tankun's words.** On ending statements with `;`, asked "Go with that?", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **Statements end with `;`,** and blocks close with `end`.
 - **`()` belongs to procedures only,** methods included.
 - **A name, then its type,** as `a Int`.
 - **Labels exist.**
