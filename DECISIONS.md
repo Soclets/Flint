@@ -734,7 +734,31 @@ fmt::Println("hi");
 Flint dialect", "So, should we have another for that kind of import?", then, asked "Go with `import.go`?", the owner
 chose: "Y"
 
+## D29. `pub` marks what's public; everything else stays in its package
+
+2026-12-05.
+
+**Chosen.** A name that can be used from other packages is marked `pub` where it's declared, as Rust writes it;
+everything else is private to its package:
+
+```
+pub proc heal(target Enemy, amount Int) void
+    target.hp = _ + amount;
+    return void;
+end
+```
+
+Names reached through `import.go` keep Go's spelling (D28), its capital letters included, since they're Go's.
+
+**Weighed.**
+- Go's way, a capital first letter making a name public. Flint's types are capitalised and its names aren't, so a
+  capital already says "type".
+
+**Why this won.** Being public is said with a word where the name is declared.
+
+**Tankun's words.** On public names, asked "Go with `pub`?", the owner chose: "Y"
+
 ## Open
 
-- **How public names are marked,** with what Go's become at the boundary (D20).
+- **Flint's naming convention,** lowercase names with `_` and capitalised types, as the sketches write them.
 - **The manifest** (D20).
