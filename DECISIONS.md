@@ -758,7 +758,36 @@ Names reached through `import.go` keep Go's spelling (D28), its capital letters 
 
 **Tankun's words.** On public names, asked "Go with `pub`?", the owner chose: "Y"
 
+## D30. Names are lowercase words joined by `_`, and types capitalised words run together
+
+2026-12-05.
+
+**Chosen.** Flint takes Wax's convention (Wax D24), as Tankun's sketches already write it:
+- **A name is lowercase words joined by `_`:** `make_table`, `grid_width`, `max_hp`.
+- **A type is capitalised, its words run together with no `_`:** `Enemy`, `List`, `HitPoints`, so a capital always
+  means a type.
+- **Only `a` to `z`, `A` to `Z` and digits, starting with a letter;** `_` is never at a name's start or end, nor two in
+  a row.
+- **Names from Go, through `import.go`, keep Go's spelling** (D28, D29).
+
+By D6 any other spelling is refused, with the fixed one as the fix. Where a type's words split is the writer's:
+`HitPoints` and `Hitpoints` are two different names, since nothing can tell a word without knowing English.
+
+**Weighed.**
+- A type as one capital and lowercase after it, as `Hitpoints`. Checkable, but long names read badly, as
+  `Httprequesthandler`.
+- A type's words joined by `_`, as `Hit_points`. Checkable, but unlike types anywhere else.
+- Checking a type's words against a dictionary. Game words, acronyms, names and other languages would be refused,
+  splits are ambiguous, as "Therapist" splits validly as "The rapist", and a program could stop building when the
+  dictionary changed.
+
+**Why this won.** A name and a type never look alike, and every rule in it can be checked without a dictionary.
+
+**Tankun's words.** "Can they spell it `Hitpoints` legally?", "Or just check it against a database?", then, asked
+"Go with Wax's convention as it is?", the owner chose: "`The rapist` hahahaha
+Crazy example, lol. 
+So, yes"
+
 ## Open
 
-- **Flint's naming convention,** lowercase names with `_` and capitalised types, as the sketches write them.
 - **The manifest** (D20).
