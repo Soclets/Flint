@@ -354,8 +354,38 @@ limit Int = 10;
 
 **Tankun's words.** On mutability, asked "Go with Wax's way?", the owner chose: "Y"
 
+## D16. `baked` makes a name known when the program is built, replacing Go's `const`
+
+2026-12-05.
+
+**Chosen.** A `baked` name is baked into the program when it's built: its value must be worked out then, or it's
+refused, and like every name without `mut` it never changes (D15). Its type is written, as every name's is (D7):
+
+```
+baked max_items Int = 3;
+unused bag Array[Text, #len: max_items] = {"a", "b", "c"};
+```
+
+Only a `baked` name can be used where a value must be known when building, as an array's `#len:`. A plain fixed name
+never can, even when the compiler happens to work it out early, so whether a program builds never depends on how
+clever the compiler is. It isn't a second way to make a fixed name (D6): a plain one might be worked out early, and a
+`baked` one must be.
+
+**Weighed.**
+- No word, every plain fixed name worked out early where it can be, as the design session first recommended. "Might
+  be" and "must be" known when building are different promises.
+- `const`, Go's word, short for "constant". Every name without `mut` is already constant (D15), so it wouldn't say
+  what's special.
+- `comptime`, as Zig has it, and `stone`, from "set in stone". Flint doesn't theme its syntax after its name.
+
+**Why this won.** It says what it promises: put into the program when it's built, and there for good.
+
+**Tankun's words.** "They're different, though. One is might be `const` depending on optimization, and one is must
+be `const`", "Why is it named `const`", "So, like it's locked, right? Can't go away, can't change, known at comp. Any
+words for that?", then, asked "Go with `stone`?", the owner chose: "We don't theme syntax. We could just use
+`baked`...?"
+
 ## Open
 
-- **Go's `const`** (D15).
 From Tankun's first sketch, not decided yet:
 - **The required formatting.**
