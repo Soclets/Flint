@@ -175,6 +175,7 @@ each pair written `parameter as label`, in `{}` since it's a list of pairs (D3),
 proc heal(target Enemy, amount Int, times Int) void
     labels {amount as by, times as times};
     target.hp = _ + amount * times;
+    return void;
 end
 
 heal(goblin, by: 10, times: 2);
@@ -194,6 +195,31 @@ declare labels alike.
 **Tankun's words.** His reply pasting the design session's first example, saying `{}` wouldn't be stretched since a
 list can hold several or one, has code, then, asked "Since you're defending it: go with Wax's way, a `labels {…};`
 line under the first line?", the owner chose: "Y"
+
+(D10 adds the `return void;` its example first left out.)
+
+## D10. Every procedure ends with a `return`, `return void;` when it gives nothing
+
+2026-12-05.
+
+**Chosen.** A procedure's last statement is a `return`, so one that gives nothing ends with `return void;`, as D2's
+`main` does. Leaving it off is refused, with the line added as the fix (D6).
+
+```
+proc heal(target Enemy, amount Int) void
+    labels {amount as by};
+    target.hp = _ + amount;
+    return void;
+end
+```
+
+**Weighed.**
+- Letting a procedure that gives nothing end without one, as Go does. Two ways to end the same procedure, against D6.
+
+**Why this won.** Every procedure ends the same way, and where it gives back what it gives is always written.
+
+**Tankun's words.** "You forgot return void", "Should no labels proc be able to have defaults?", then, asked "every
+procedure ends with `return`, a void one with `return void;`. Log that?", the owner chose: "Y"
 
 ## Open
 
