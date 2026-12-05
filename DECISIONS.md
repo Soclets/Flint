@@ -221,10 +221,38 @@ end
 **Tankun's words.** "You forgot return void", "Should no labels proc be able to have defaults?", then, asked "every
 procedure ends with `return`, a void one with `return void;`. Log that?", the owner chose: "Y"
 
+## D11. Labelled parameters can have defaults, on a `defaults {…};` line
+
+2026-12-05.
+
+**Chosen.** As in Wax (Wax D42), a `defaults` line right after `labels` gives a value for a labelled argument a call
+leaves out, written as the call would write it:
+
+```
+proc heal(target Enemy, amount Int, times Int) void
+    labels {amount as by, times as times};
+    defaults {times: 1};
+    target.hp = _ + amount * times;
+    return void;
+end
+
+heal(goblin, by: 10);
+```
+
+- **Only a labelled parameter can have one,** since leaving out an unlabelled argument would make the rest ambiguous:
+  with defaults on both of `move(who Enemy, x Int, y Int)`'s numbers, `move(goblin, 5)` could be giving either. So a
+  procedure with no labels has no defaults.
+- **A default is a plain value,** worked out when the program is built, as Wax's are.
+- **By D6, a call that writes a default's own value as it is gets refused,** as `heal(goblin, by: 10, times: 1)`, with
+  leaving it out as the fix. A name, as `times: n`, is never refused, since it could hold anything.
+
+**Why this won.** Calls leave out what they usually don't change, and D6 keeps one way to write each call.
+
+**Tankun's words.** On defaults, asked "Go with that?", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **Wax's `defaults` line** (D9).
 - **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
 - **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
 - **`unused`, from Wax.**
