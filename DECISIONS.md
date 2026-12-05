@@ -703,6 +703,37 @@ end
 **Tankun's words.** On requirements as values' types, asked "Go with requirements as value types?", the owner chose:
 "Y"
 
+## D28. Flint's own `std`, and Go's packages imported with `import.go`
+
+2026-12-05.
+
+**Chosen.**
+- **Flint has its own `std`, written in Flint,** with Flint's spellings, failures (D21) and `Maybe` (D24), as
+  `std::print`. It's mostly a thin layer over Go's library, reached across the boundary (D20).
+- **A package's dialect is the dialect its own code is written in** (D20). `std` and a program's own packages are
+  Flint; `fmt`, `os` and the rest of Go's library are Go. Importing a Go package doesn't make a Flint package Go.
+- **A Go package is imported with `import.go`,** "a Go kind of import" (D13), so a file shows where it reaches Go
+  directly, where values are copied and Go's spellings appear. Its names keep Go's spelling. Calls need no mark of
+  their own, since the imports show the module is Go. D19 sorts them with the rest, by module name:
+
+```
+import.go fmt;
+import std;
+
+std::print("hi#{newln}");
+fmt::Println("hi");
+```
+
+**Weighed.**
+- Go's library reached with a plain `import`. The boundary, where values are copied and Go's errors and `nil`s are
+  turned into Flint's, wouldn't show.
+
+**Why this won.** Everyday Flint reads as Flint, and the places it reaches into Go say so where they start.
+
+**Tankun's words.** "Wait, so our print would be `fmt::Println`?", "Wait, so what does that file get marked? Go or
+Flint dialect", "So, should we have another for that kind of import?", then, asked "Go with `import.go`?", the owner
+chose: "Y"
+
 ## Open
 
 - **How public names are marked,** with what Go's become at the boundary (D20).
