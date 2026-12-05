@@ -429,6 +429,39 @@ What is this for? A perf boost?", "Oh, so instead of letting CyborgPL's Precog h
 "What is `comptime`'d? The val or tne binding", then, asked "So `comptime` marks the value, and "usable where a value
 must be known ahead" follows from a `comptime` value plus no `mut`.", the owner chose: "Y"
 
+(Changed by D18: written `ctm`, at the start of the statement.)
+
+## D18. `ctm` at the start of a statement, in place of `comptime` on the value
+
+2026-12-05.
+
+**Chosen.** The mark that a value is worked out while the program is built (D17) is written `ctm`, short for "compile
+time", as `rustc` is the Rust compiler and C's `struct tm` holds a time, and it starts the whole statement:
+
+```
+ctm size Int = grid_width() * grid_height();
+ctm table List[Int] = make_table();
+ctm mut score Int = start_score();
+```
+
+It reaches the whole statement, so the whole value is worked out while building; a statement whose value mixes
+build-time and run-time parts is written as two. Everything else D17 says stands: `size` and `table` can be used where a
+value must be known while building, and `score`, which is `mut`, can't.
+
+**Weighed.**
+- `comptime` in front of the value (D17). A word in front usually reaches only the next thing, as `-a * b` does, so
+  `comptime grid_width() * grid_height()` reads as marking only `grid_width()`.
+- `ctm` on each part of a value, as `ctm grid_width() * ctm grid_height()`. Two marks saying one thing (D6).
+- `comptime` at the start of the statement. Long to read at the head of a line.
+
+**Why this won.** Where the mark reaches is plain, and it's short at the start of the line it marks.
+
+**Tankun's words.** "Let me see `ctm` (from `rustc` whichs mean Rust Compiler -> compile, and C's `tmval` if that
+even exists, meaning time) replacing `comptime`", "`size Int = ctm grid_width() * grid_height();` or `size Int = ctm
+grid_width() * ctm grid_height();`", "It feels weird, though.", then, asked "Is that the weird part, and does this fix
+it?", the owner chose: "If we're going with that, I think we'll need `ctm` now. Since, `comptime` is pretty long to
+read"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
