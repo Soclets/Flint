@@ -272,9 +272,43 @@ modules' `print`s never clash, since a call always says whose it is.
 **Tankun's words.** "What is a module", then, asked "So: `import name;` brings in a module, and `module::name` reaches
 into it, with `.` never used for modules.", the owner chose: "Y"
 
+## D13. `.` goes more specific, and a method is called with the exception `.#`
+
+2026-12-05.
+
+**Chosen.** `.` always goes from something to a part or a kind of it, and what follows tells which:
+
+```
+// a field, a part of the value
+goblin.hp
+
+// a kind of proc: a first line, its result type after the ()
+proc.main() void
+```
+
+A method isn't a part or a kind of its value: it's something done to it. So, as D3 marks a bracket doing another job,
+a method is called with `.#`:
+
+```
+goblin.#hit(5);
+xs.#add(4);
+```
+
+So `void` on `proc.main() void` is what tells a first line from a call (D2), and `.#` tells a method from a field or a
+kind.
+
+**Weighed.**
+- `goblin.hit(5)` with no mark, reading `.` as "which one": the `hit` that belongs to goblin's type. The design
+  session recommended it, first because `#` should stay rare, which text's `#{…}` (D3) already isn't.
+- A symbol of its own for methods, as Lua's `:`. Just tried it and went back to `.` (Just D9, D10).
+
+**Why this won.** `.` keeps one meaning, and a method call says it's one, as every other exception in Flint does.
+
+**Tankun's words.** "Bro, the comment rule", "Is a meth really more specific?", "`goblin.#hit(5)`
+exception?", "text filling is definitely not rare", then, asked "Go with `goblin.#hit(5)`?", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
 - **`unused`, from Wax.**
 - **The required formatting.**
