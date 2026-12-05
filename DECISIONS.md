@@ -462,7 +462,36 @@ grid_width() * ctm grid_height();`", "It feels weird, though.", then, asked "Is 
 it?", the owner chose: "If we're going with that, I think we'll need `ctm` now. Since, `comptime` is pretty long to
 read"
 
+## D19. One required layout: Wax's spacing, and imports sorted at the top
+
+2026-12-05.
+
+**Chosen.** By D6 a program has one layout, and any other is refused, with the tidied line as the fix; the editor puts
+it right as it's typed, as Wax's does (Wax D196). The layout is Wax's (Wax D63), with Flint's own parts:
+- **One space around operators and after `,` and `:`,** as `a + b`, `{1, 2, 3}` and `by: 10`.
+- **No space inside brackets,** as `heal(goblin, by: 10)`, and none before `;`.
+- **Four spaces indent each block,** and nothing is left at a line's end.
+- **At most one blank line in a row.**
+- **Imports come first in a file, one to a line, sorted A to Z, with exactly one blank line after them:**
+
+```
+import json;
+import std;
+
+proc.main() void
+    std::print("Hello, World!#{newln}");
+    return void;
+end
+```
+
+**Weighed.**
+- Go's way, any layout accepted and `gofmt` tidying it afterwards. Two layouts of one program, against D6.
+
+**Why this won.** Every Flint file looks the same, and nobody spends a thought on layout.
+
+**Tankun's words.** "What about `import` ln spce", then, asked "Go with that, along with Wax's spacing rules?", the
+owner chose: "Y, also funnily? Should std just take Go's, and change some things?"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
-- **The required formatting.**
