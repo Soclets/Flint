@@ -638,7 +638,45 @@ values, and it's how Go already writes them.
 **Tankun's words.** "What?", "No space?", "Is it a lisr-like holding?", then, asked "Go with
 `Enemy{name: "Gob", hp: 30}`?", the owner chose: "Y"
 
+## D26. Requirements are declared with `requi`, and a type meets one only by saying so, on either side
+
+2026-12-05.
+
+**Chosen.** What Go calls an interface, Flint declares with `requi`, listing the methods a type must have, as Wax's
+requirements do (Wax D167, D168). A type meets one only by saying so with `meets`, and the compiler checks there that
+it has every method:
+
+```
+requi Scored
+    proc score(item ?Self) Int;
+end
+
+record Player
+    meets {Scored};
+    kills Int;
+end
+```
+
+- **`meets` can be written on either side:** on the type, or where the requirement is declared, as `File meets
+  {Reader};`, so one team can fit another team's type to its requirement without touching that type's code, as Go's
+  silent interfaces allow, and as Just found for big teams (Just D6).
+- **Go's interfaces, from the Go side (D20),** count as requirements their Go types already meet, so `io.Reader` keeps
+  working.
+
+Whether a requirement can be a value's type, as Go's interface values are, is still open.
+
+**Weighed.**
+- Go's silent matching, where any type with the right methods counts. Nothing says what a type meets, and a misspelt
+  method quietly stops it counting.
+- `meets` only on the type. Every new requirement would mean asking the team that owns a type to change it.
+- The full word `requirement`, as Wax has it.
+
+**Why this won.** What a type meets is always written and checked, and teams stay as free of each other as in Go.
+
+**Tankun's words.** "Wait, I swear, there was something about multi team flexibility?", "Show me `requi`", then,
+asked "Go with that?", the owner chose: "Y with `requi`"
+
 ## Open
 
-- **Interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
+- **Requirements as values' types, and how public names are marked,** with what Go's become at the boundary (D20).
 - **The manifest** (D20).
