@@ -164,6 +164,8 @@ changes, `_` must be used: `xs = xs + 6;` is refused, with `xs = _ + 6;` as the 
 
 **Tankun's words.** As in D6.
 
+(Changed by D22: `_` is the one assumed from where it stands, of which this is one place.)
+
 ## D9. Labels are declared on a `labels {…};` line, as Wax's are
 
 2026-12-05.
@@ -515,7 +517,73 @@ and the rules for crossing between them are in one place, the boundary.
 **Tankun's words.** "Or we let the manifest mark which file is which dialect, Go or Flint", then, asked "Go with
 dialects per package, marked in the manifest?", the owner chose: "Y"
 
+## D21. Failures, as Wax has them, in place of Go's error values
+
+2026-12-05.
+
+**Chosen.** Flint takes Wax's failures (Wax D44 and the decisions after it, handlers included), in place of Go's error
+values checked by hand:
+
+```
+proc load_level(name Text) Int ! {not_found, broken}
+    fail not_found;
+end
+
+level Int = load_level("cave") ?? 1;
+```
+
+- **A procedure lists the failures it can give** after `!`, in `{}` since it's a list (D3), and `fail` gives one.
+- **A caller handles each one, or the program doesn't build:** `??` for a fallback, `otherwise` to handle each case
+  by name, and handlers, groups of named ways to handle failures, reached as `?? _::start_over` (D22).
+- **At the boundary (D20),** a Go function giving `(T, error)` arrives in Flint as a procedure that can fail with one
+  failure, `go_error`, carrying Go's message.
+
+**Weighed.**
+- Go's `if err != nil` after each call. An error can be left unchecked, and nothing says so.
+
+**Why this won.** Nothing can fail without the program saying what happens then.
+
+**Tankun's words.** As in D23.
+
+## D22. `_` is the one assumed from where it stands
+
+2026-12-05.
+
+**Chosen.** `_` means what it means in Wax (Wax D179): the one assumed from where it stands, allowed only in these
+places, each with one direction to look, and refused anywhere else:
+
+| Where | What `_` assumes |
+|---|---|
+| On the right of a change | the current value of what's changed (D8) |
+| Before `::`, right after a call | the handler group for that call (D21) |
+| Declaring a member inside a group | the group it's inside |
+
+It's never in a type's place, since Flint writes every type (D7).
+
+**Why this won.** Handlers need `_` for their group, and with one meaning, the one assumed, every use reads alike.
+
+**Tankun's words.** As in D23.
+
+## D23. Handling written once stays in place; handling used twice must be a handler
+
+2026-12-05.
+
+**Chosen.** Each way of handling a failure has one home (D6):
+- **The same handling written twice must become a handler.** When two calls to one procedure handle one of its
+  failures with exactly the same code, the second is refused, with making it a handler member as the fix.
+- **A handler member used only once must be written in place,** as a `??` or `otherwise` at that call, and is refused
+  otherwise.
+
+"Exactly the same code" is compared as written, and D19 makes layout the same everywhere.
+
+**Why this won.** Handlers are for sharing handling, so handling lives in place until it's shared, and once it's
+shared it lives in one handler.
+
+**Tankun's words.** On failures, "If so, we'll need an umbrella rule for `_`. Which is fine'", "Wait, how do we force
+them to use handlers when can?", then, asked "Go with that, along with failures and the widened `_`?", the owner
+chose: "Y"
+
 ## Open
 
-- **Errors, `nil`, interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
+- **`nil`, interfaces, and how public names are marked,** with what Go's become at the boundary (D20).
 - **The manifest** (D20).
