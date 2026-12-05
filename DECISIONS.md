@@ -40,17 +40,39 @@ end
 decision log in a private `Soclets/Flint` repository?", the owner chose: "Make repo. I think every should follow, if
 one used disambiguator"
 
+## D3. `[]` is for generics, `{}` for list-like contents, and `#` marks an exception to a rule
+
+2026-12-05.
+
+**Chosen.**
+- **`[]` holds only a generic's types,** as `List[Int]` and `Array[Text, #len: 3]`.
+- **`{}` holds the contents of anything list-like,** not only a `List`, as `{10, 20, 30}` and
+  `{"Tankun", "Mult", "Claude"}`.
+- **`#` marks an exception to a rule,** where something stands that the rule there wouldn't allow:
+  - `#len: 3` is a setting, not a type, inside a generic's `[]`;
+  - `#{newln}` inside text fills in a value, so these braces aren't a list. Text fills its braces this way by default
+    (Tankun's sketch), and `newln` is a built-in name for a line break.
+
+```
+unused bxs Array[Text, #len: 3] = {"Tankun", "Mult", "Claude"};
+unused xs List[Int] = {10, 20, 30};
+std::print("Hello, World!#{newln}");
+```
+
+**Why this won.** Each bracket has one job, and the few places one does something else are marked where they stand.
+
+**Tankun's words.** His first sketch (D1) says `[]` is for generics only, `{}` for list-like things, and `#` for a
+rule exception; then "No, `{}` means list-like stuff, just like I said", then, asked "Is that right?", the owner
+chose: "yea"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
 - **Statements end with `;`,** and blocks close with `end`.
 - **`()` belongs to procedures only,** methods included.
 - **A name, then its type,** as `a Int`.
-- **`[]` is for generics only** (`List[Int]`), and **`{}` holds a list's contents,** for any list-like type.
 - **Labels exist.**
-- **Text fills its braces by default.**
 - **`::` reaches into a module,** as `std::print`, since `.` would look like a method.
 - **`.` is an umbrella for going more specific,** as `proc.main`, settled by what disambiguates it.
-- **`#` marks an exception to a rule,** as `#len: 3` inside generics brackets and `#{newln}` inside text.
 - **`unused`, from Wax.**
 - **The required formatting.**
