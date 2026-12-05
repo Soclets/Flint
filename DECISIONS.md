@@ -385,6 +385,50 @@ be `const`", "Why is it named `const`", "So, like it's locked, right? Can't go a
 words for that?", then, asked "Go with `stone`?", the owner chose: "We don't theme syntax. We could just use
 `baked`...?"
 
+(Replaced by D17: the mark is `comptime`, written on the value.)
+
+## D17. `comptime` marks a value worked out while the program is built
+
+2026-12-05.
+
+**Chosen.** `comptime` in front of a value means it's worked out while the program is built, replacing D16's
+`baked` on the name. It can call procedures, which then run while building, as Zig's `comptime` does; if anything it
+reaches can't run then, the program doesn't build, and says why. The name holding it is an ordinary variable:
+
+```
+size Int = comptime grid_width() * grid_height();
+table List[Int] = comptime make_table();
+mut score Int = comptime start_score();
+```
+
+- **`comptime` marks the value, not the name.** A name counts as known while building only when its value is
+  `comptime` and it has no `mut`, so it can never change: `size` can be an array's `#len:`, while `score`, which can
+  change while running, can't.
+- **Only such a name can be used where a value must be known while building.** The compiler may still work anything
+  out early on its own; `comptime` is the promise.
+- **Not the rest of Zig's `comptime`:** types aren't values, and no procedure makes a type, so generics stay in `[]`
+  (D3).
+
+**Weighed.**
+- `baked` on the name (D16). It says where the result ends up, not that the code runs early, and it marks the name
+  where the promise is about the value.
+- Zig's `comptime` in full, with types as values and procedures that make types. A second way to write generics
+  (D3, D6), and the hardest part of Zig to read.
+
+**Why this won.** It says what happens, the code runs while building, right where it happens, and it gives build-time
+values from real calculations, as lookup tables, sizes from formulas, and mistakes caught before the program runs.
+
+**Tankun's words.** "Wait, should we have Zig comptime? What even is it?", "How do you make a const in Zig", "Lol,
+accurate `const`", "Wait, what even is the diff between `var` and `const` in math", "Lol, we call it `immutable
+variable` and `mutable variable`", "We could just do `table = comptime makeTable(); for `baked``, then? We won't take
+the full comptime, though", "No, like `table = comptime make_table();` instead of `baked table`", "What's more
+accurate? `comptime` vs `baked`", his reply laughing off the design session's line on clipped words, "No, I meant `proc` is shortened in Wax
+roo", "There was never a clipping rule, lol. I just mentioned that I don't like `ret`", "`table List[Int] = comptime
+make_table()`
+What is this for? A perf boost?", "Oh, so instead of letting CyborgPL's Precog handle it, you just demand it? Cool",
+"What is `comptime`'d? The val or tne binding", then, asked "So `comptime` marks the value, and "usable where a value
+must be known ahead" follows from a `comptime` value plus no `mut`.", the owner chose: "Y"
+
 ## Open
 
 From Tankun's first sketch, not decided yet:
