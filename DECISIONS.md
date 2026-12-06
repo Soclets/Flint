@@ -890,6 +890,8 @@ end
 
 Wait a minute, `main` doesn't need `void`, meth already has `#`"
 
+(Changed by D34: a type's settings go in `{}`, so `[]` only reaches into a value.)
+
 ## D33. No `void`: a procedure with no result type gives nothing and ends at its `end`
 
 2026-12-06.
@@ -919,6 +921,39 @@ end
 a value, or leaving early.
 
 **Tankun's words.** "No return, or bare?", then, asked "So, changing D10:", the owner chose: "Y"
+
+## D34. A type's settings go in `{}`, and `[]` only reaches into a value
+
+2026-12-06.
+
+**Chosen.** Changing D32:
+- **A type's settings are written in `{}` after it,** in a type's place: `Array<Int>{len: 10}`. They're a list of
+  pairs, so list-like (D3), as a record's values (D25) and a procedure's defaults (D11) are. Where it stands tells a
+  type's settings from a value: after a name, in a type's place, it's settings; after `=`, it's a value.
+- **`[]` has one job, reaching into a value,** always with a label, as `xs[pos: 2]`.
+
+```
+unused mut xs Array<Int>{len: 10} = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+xs[pos: 2] = _ * _;
+```
+
+**Weighed.**
+- `[]` narrowing down both a type and a value, as `[len: 10]` and `[pos: 2]` (D32), which the design session
+  recommended keeping, since `Type{…}` would otherwise mean a value in one place and a type's settings in another.
+  D3 only says `{}` holds something list-like, and settings are.
+
+**Why this won.** Every bracket has a single job, and `{}` keeps D3's one idea.
+
+**Tankun's words.** "```
+proc.main() void
+    unused mut xs Array<Int>{len: 10} = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+    xs[pos: 2] = _ * _
+    
+end
+```
+
+instead? So, `[]` would have one job", "We only said `{}` was list-like.", then, asked "Go with that, changing D32?",
+the owner chose: "Y"
 
 ## Open
 
