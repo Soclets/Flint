@@ -65,6 +65,8 @@ std::print("Hello, World!#{newln}");
 rule exception; then "No, `{}` means list-like stuff, just like I said", then, asked "Is that right?", the owner
 chose: "yea"
 
+(Changed by D32: a generic's types go in `<>`, and `[]` holds labelled settings and positions, so `#len:` is plain `[len: …]`.)
+
 ## D4. Every statement ends with `;`, and a block's opening line and its `end` don't
 
 2026-12-05.
@@ -825,6 +827,66 @@ end
 ```", "Or should there just be no simple form?", then, asked "Go with that, and design the "each item" form next?",
 the owner chose: "Going in could be something like `for_each`"
 
+## D32. Four brackets: `<>` for a generic's types, `[]` for labelled settings and positions
+
+2026-12-06.
+
+**Chosen.** Flint has four brackets, each with one job, changing D3:
+- **`<>` holds a generic's types:** `List<Int>`, `Array<Text>`. D19's required spacing tells it from `<` and `>`:
+  `a < b` has spaces, and `List<Int>` none.
+- **`[]`, right after something, narrows it down by labelled values,** and nothing goes in it without a label:
+  - after a type, which kind of it, as `Array<Int>[len: 10]`;
+  - after a value, which part of it, as `xs[pos: 2]`.
+- **`()` is a procedure's (D5), and `{}` holds list-like contents (D3).**
+
+```
+unused mut xs Array<Int>[len: 10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+xs[pos: 2] = _ * _;
+```
+
+`#len:` (D3) becomes plain `[len: 10]`. `#` stays for text's `#{…}` (D3) and grouping's `#( )` (D5). Whether
+positions count from 1, as `pos:` does in Wax, or from 0, is still open.
+
+**Weighed.**
+- `[]` for generics only (D3), with `#[pos: 1]` reaching into a list as an exception, which the design session
+  recommended. Reaching into a list is among the commonest things a program does, and it would always carry a mark.
+- A method, as `names.#idx(pos: 1)`. Changing an item would need a second method, as reading and changing couldn't
+  share a form.
+
+**Why this won.** Every bracket has one meaning, and the two commonest exceptions go.
+
+**Tankun's words.** "`names[1]`, generic?", "I thinkyou forgot `pos`/`offset` (dep on what we pick)", "Or just make
+it a meth? Like `names.idx(pos: 1)`?", "Or do we have 4 brackets, `[]`, `()`. `<>`, `{}`? We're already strict in
+spacing.
+So...
+
+```
+proc double(a Int) Int
+    a * 2;
+end
+
+proc.main() void
+    unused mut xs Array<Int>[len: 10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    xs[pos: 2] = _ * _;
+end
+```", "What's the umbrella rule for `[]`?", then, asked "The rule that keeps it from bending: **nothing goes in `[]`
+without a label.**", the owner chose: "I think <> would probably be better
+
+```
+proc double(a Int) Int
+    return a * 2;
+end
+
+proc.main() void
+    unused mut xs Array<Int>[len: 10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+    xs[pos: 2] = _ * _
+    return void
+end
+```
+
+Wait a minute, `main` doesn't need `void`, meth already has `#`"
+
 ## Open
 
+- **Whether positions count from 1 or 0** (D32).
 - **The manifest** (D20).
