@@ -40,6 +40,8 @@ end
 decision log in a private `Soclets/Flint` repository?", the owner chose: "Make repo. I think every should follow, if
 one used disambiguator"
 
+(Changed by D33: `void` is gone; a procedure with no result type gives nothing.)
+
 ## D3. `[]` is for generics, `{}` for list-like contents, and `#` marks an exception to a rule
 
 2026-12-05.
@@ -224,6 +226,8 @@ end
 
 **Tankun's words.** "You forgot return void", "Should no labels proc be able to have defaults?", then, asked "every
 procedure ends with `return`, a void one with `return void;`. Log that?", the owner chose: "Y"
+
+(Changed by D33: a procedure that gives nothing ends at its `end`, with no `return`.)
 
 ## D11. Labelled parameters can have defaults, on a `defaults {…};` line
 
@@ -885,6 +889,36 @@ end
 ```
 
 Wait a minute, `main` doesn't need `void`, meth already has `#`"
+
+## D33. No `void`: a procedure with no result type gives nothing and ends at its `end`
+
+2026-12-06.
+
+**Chosen.**
+- **A procedure with no result type written gives nothing,** and `void` is gone, changing D2. D2 wrote `void` on
+  every procedure because `proc.main()` needed it to tell it from a method call; since D13 calls methods with `.#`,
+  nothing does.
+- **It ends at its `end`.** A bare `return;` as its last line is refused, as in Wax (Wax D68, from Unio D57), changing
+  D10; one earlier on, to leave early, is fine. A procedure with a result still ends with `return value;`.
+
+```
+proc double(a Int) Int
+    return a * 2;
+end
+
+proc.main()
+    unused mut xs Array<Int>[len: 10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    xs[pos: 2] = _ * _;
+end
+```
+
+**Weighed.**
+- A bare `return;` at the end of every procedure that gives nothing, keeping D10 whole. It repeats what `end` says.
+
+**Why this won.** Nothing written means nothing given back, and `return` appears only where it does something: giving
+a value, or leaving early.
+
+**Tankun's words.** "No return, or bare?", then, asked "So, changing D10:", the owner chose: "Y"
 
 ## Open
 
