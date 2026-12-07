@@ -317,6 +317,8 @@ kind.
 **Tankun's words.** "Bro, the comment rule", "Is a meth really more specific?", "`goblin.#hit(5)`
 exception?", "text filling is definitely not rare", then, asked "Go with `goblin.#hit(5)`?", the owner chose: "Y"
 
+(Changed by D37: there are no narrowings, so `.` reaches only a part, as a field or a `one_of`'s case.)
+
 ## D14. An unused name is refused, and `unused` marks one on purpose
 
 2026-12-05.
@@ -1004,6 +1006,36 @@ total = 6
 **Tankun's words.** "Y, maybe we should change to `let mut total Int` and `let total Int`" (quoted in D35), then,
 asked "Go with `let`?", the owner chose: "`total Int = 5`
 You already see this is decl"
+
+## D37. No narrowings; a program starts at `pub proc main`, and a procedure with no parameters has no `()`
+
+2026-12-07.
+
+**Chosen.**
+- **Flint has no narrowings,** so a keyword is never narrowed with `.`, as `proc.main` was. `.` reaches a part of
+  something (D13): a field, as `goblin.hp`, or a `one_of`'s case, as `Maybe.none`, a part of the `Maybe` type.
+- **A program starts at the procedure named `main`,** as Go's does: `pub proc main`.
+- **A procedure with no parameters is declared with no `()`,** as `pub proc main`; one with parameters writes them in
+  `()`, as `proc heal(target Enemy)`. With `proc` in front, a first line can't be taken for a call, and an empty `()`
+  would only make it look like one.
+- **A call always has `()`,** as `main()` and `heal(goblin)`, so a call never looks like a value.
+
+```
+pub proc main
+    std::println("hi")
+end
+```
+
+**Weighed.**
+- `proc.main` (D13), a kind of `proc`.
+- `pub proc main()`, every first line one shape, which the design session recommended.
+
+**Why this won.** A keyword means one thing everywhere, and a first line looks like a declaration, never a call.
+
+**Tankun's words.** His newer sketch, which drops narrowings (D35), "Should fn main have `()`?", then, asked "Go
+with `pub proc main()`, plus no narrowings and `import go`?", the owner chose: "Since we don't have narrowings
+anymore, `proc main` can't really look like calling, neither would it look like calling with `()`. But with `()`, it
+would look more like calling"
 
 ## Open
 
