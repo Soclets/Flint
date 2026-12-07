@@ -90,6 +90,8 @@ end
 
 **Tankun's words.** On ending statements with `;`, asked "Go with that?", the owner chose: "Y"
 
+(Replaced by D35: no `;`; a statement ends at its line, as in Go.)
+
 ## D5. `()` belongs to procedures, and grouping maths is the exception `#( )`
 
 2026-12-05.
@@ -501,6 +503,8 @@ end
 owner chose: "Y, also funnily? Should std just take Go's, and change some things?"
 
 (Added by D25: a bracket that belongs to a name comes right after it, with no space.)
+
+(Changed by D35: there are no `;` to space.)
 
 ## D20. Go and Flint packages build together, each marked in the manifest
 
@@ -954,6 +958,29 @@ end
 
 instead? So, `[]` would have one job", "We only said `{}` was list-like.", then, asked "Go with that, changing D32?",
 the owner chose: "Y"
+
+## D35. No `;`: a statement ends at its line, and carries on as Go's does
+
+2026-12-07.
+
+**Chosen.** Flint has no `;`, replacing D4. A statement ends at the end of its line, as in Go, unless the line ends
+with something that can't end a statement, an operator, a `,` or an open bracket, and then the next line carries it
+on, Go's own rule:
+
+```
+total Int = first_round + second_round +
+    third_round
+heal(goblin,
+    by: 10)
+```
+
+**Weighed.**
+- A `;` ending every statement (D4). Long statements wrap freely, but every line carries a mark Go itself dropped.
+
+**Why this won.** Lines read as Go's do, and Go's carry-on rule is already known to every Go programmer.
+
+**Tankun's words.** His newer sketch, with no `;` in it, has code, "let's check them", then, asked "Go with no `;`,
+and Go's carry-on rule?", the owner chose: "Y, maybe we should change to `let mut total Int` and `let total Int`"
 
 ## Open
 
