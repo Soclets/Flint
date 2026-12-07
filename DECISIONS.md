@@ -317,6 +317,8 @@ kind.
 **Tankun's words.** "Bro, the comment rule", "Is a meth really more specific?", "`goblin.#hit(5)`
 exception?", "text filling is definitely not rare", then, asked "Go with `goblin.#hit(5)`?", the owner chose: "Y"
 
+(Changed by D37: a method is called with `|>`, not `.#`.)
+
 ## D14. An unused name is refused, and `unused` marks one on purpose
 
 2026-12-05.
@@ -1005,7 +1007,45 @@ total = 6
 asked "Go with `let`?", the owner chose: "`total Int = 5`
 You already see this is decl"
 
+## D37. Methods are called with `|>`, narrowings stay, and the program starts at `proc.main`
+
+2026-12-07.
+
+**Chosen.**
+- **A method is called with `|>`,** its value first, replacing D13's `.#`: a method's first parameter is the value it
+  works on, as in Wax (Wax D164), so `goblin |> hit(5)` calls `hit` with `goblin` and then `5`. Methods chain left to
+  right while each gives its value back: `goblin |> hit(5) |> heal(2)`.
+- **By D6, a method is always called with `|>`, and a procedure not declared in a type always with a plain call,** as
+  `heal(goblin, by: 10)`.
+- **Narrowings stay,** so a procedure can have kinds, as `hit.crit`, called `goblin |> hit.crit(5)`, which
+  `goblin.#hit.crit(5)` made unreadable.
+- **A program starts at `proc.main`,** the main kind of procedure, with no `()`, since an empty `()` would only make
+  its first line look like a call, and no `pub`, since nothing calls or imports it.
+
+```
+proc.main
+    mut goblin Enemy = Enemy{name: "Gob", hp: 30}
+    goblin |> hit.crit(5)
+    std::print("#{goblin.hp}#{newln}")
+end
+```
+
+**Weighed.**
+- No narrowings, as Tankun's newer sketch first had it, to avoid `goblin.#hit.crit()`. Variants of a procedure would
+  become unrelated names, and `import.go` and Wax's handler groups would need new forms.
+- `pub proc main`, as Go writes `func main`, an ordinary procedure named `main`.
+
+**Why this won.** A method's value comes first and reads left to right, narrowings keep "a kind of" in names, and
+the program's start is marked as what it is.
+
+**Tankun's words.** "Pros vs cons", "Hm, meth would still need `#` either way", "Honestly? I just dropped them
+because `goblin.#hit.crit()` looks diabolical.
+But that could be fixed with `goblin |> hit.crit(5)`", "If so, we'll have to look at fn main again", then, asked "Go
+with that?", the owner chose: "Y"
+
 ## Open
 
+- **Whether any procedure with no parameters drops its `()`,** as `proc.main` does (D37).
+- **What `mut` means for a method's value under `|>`** (D37), as Wax's `mut` first parameter.
 - **Whether positions count from 1 or 0** (D32).
 - **The manifest** (D20).
