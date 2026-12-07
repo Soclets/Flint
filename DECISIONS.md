@@ -982,6 +982,29 @@ heal(goblin,
 **Tankun's words.** His newer sketch, with no `;` in it, has code, "let's check them", then, asked "Go with no `;`,
 and Go's carry-on rule?", the owner chose: "Y, maybe we should change to `let mut total Int` and `let total Int`"
 
+## D36. No `let`: a written type already shows where a name is made
+
+2026-12-07.
+
+**Chosen.** Making a name stays as D7 and D15 have it, with no `let` in front: the type written after the name is
+what shows a name is being made, so a line that makes one and a line that changes one never look alike:
+
+```
+total Int = 5
+mut count Int = 0
+total = 6
+```
+
+**Weighed.**
+- `let total Int` and `let mut count Int`, as Rust writes them, which the design session leaned towards, so every new
+  name would start at the line's left edge with the same word. The written type already says it.
+
+**Why this won.** Making a name is shown once, by the type, and nothing says it twice.
+
+**Tankun's words.** "Y, maybe we should change to `let mut total Int` and `let total Int`" (quoted in D35), then,
+asked "Go with `let`?", the owner chose: "`total Int = 5`
+You already see this is decl"
+
 ## Open
 
 - **Whether positions count from 1 or 0** (D32).
