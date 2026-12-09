@@ -961,6 +961,8 @@ end
 instead? So, `[]` would have one job", "We only said `{}` was list-like.", then, asked "Go with that, changing D32?",
 the owner chose: "Y"
 
+(Replaced by D38: a type's settings go back in `[]`, as D32 had them.)
+
 ## D35. No `;`: a statement ends at its line, and carries on as Go's does
 
 2026-12-07.
@@ -1042,6 +1044,37 @@ the program's start is marked as what it is.
 because `goblin.#hit.crit()` looks diabolical.
 But that could be fixed with `goblin |> hit.crit(5)`", "If so, we'll have to look at fn main again", then, asked "Go
 with that?", the owner chose: "Y"
+
+## D38. `[]` describes which one: a type's settings, or a value's part, always labelled
+
+2026-12-09.
+
+**Chosen.** Back to D32's `[]`, replacing D34: right after something, `[]` describes which one exactly, by labelled
+values, and nothing goes in it without a label:
+- **after a type, which kind of it:** `Array<Int>[len: 3]`;
+- **after a value, which part of it:** `xs[pos: 1]`.
+
+A generic's types stay in `<>`, so lists and arrays are `List<Int>` and `Array<Int>[len: 3]`. The whole list is just
+its name, `xs`, and on the right of a change `_` is whichever the left side names, the whole list or one item (D8):
+
+```
+mut xs List<Int> = {3, 2, 1}
+xs[pos: 1] = _ * _
+unused bxs Array<Int>[len: 3] = {1, 2, 3}
+```
+
+**Weighed.**
+- `{len: 3}` for a type's settings (D34), so `[]` would only reach into a value. A type's settings describe which
+  kind, as a position describes which item, so they share one meaning.
+- `[] Int`, `[3] Int` and `[Text] Int`, with `[]` as "what you give, to get a value out". Shorter, but a list,
+  an array and a map would each be spelled unlike any other generic type.
+- `__` for `_[pos: 1]`. `_` already names whatever the left side of a change names.
+
+**Why this won.** `[]` describes, `<>` holds a generic's types, and a list's type reads as every other generic's does.
+
+**Tankun's words.** His revision, has code, then "Oh wait, what does `xs[pos: 1] = _ * _` do?", "Jeez, I feel like I
+was on meth. Not method this time, lol", "How do you use the entire ls?", then, after the design session's answer, with
+these brackets still the open question, the owner chose: "Y"
 
 ## Open
 
